@@ -1439,7 +1439,13 @@ div:has(>.guide-pill),div:has(>.guide-help-btn){display:none!important}
 .check-btn.state-1{border-color:#2158e8!important;color:#2158e8!important}
 .check-btn.state-2{background:#2158e8!important;border-color:#2158e8!important;color:#fff!important}
 .plan-title{font-size:1.02rem!important;font-weight:600!important;margin:0 0 6px!important}
-.card.state-2 .plan-title{color:#8b99b2!important}
+.card.state-2{background:#ecfdf3!important;border-color:#b7ebc9!important}
+.card.state-2 .check-btn.state-2{background:#16a34a!important;border-color:#15803d!important;color:#fff!important}
+.card.state-2 .plan-title{color:#166534!important}
+.card.state-2 .badge,.card.state-2 .tracker-title{color:#15803d!important}
+.card.state-2 .tracker-box{background:#f0fdf4!important}
+.card.state-2 .mini-icon-btn{background:#f0fdf4!important;color:#15803d!important}
+.card.state-2 .slot-btn.done,.card.state-2 .bar-fill,.card.state-2 .progress-strip-fill{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
 .card-main{display:flex;flex-direction:column}.plan-title{order:-1}
 .badges-row{margin:0!important}.badge{background:none!important;border:0!important;color:#5d6f8c!important;padding:0 6px 0 0!important;font-weight:600}
 .tracker-box{background:none!important;border:0!important;padding:0 0 0 44px!important;margin-top:8px!important}
@@ -2624,6 +2630,7 @@ div:has(>.guide-pill),div:has(>.guide-help-btn){display:none!important}
       if (!list.length) text("Bu kunda reja kiritilmagan", W / 2, y + 100, font(600, 34), MUTED, "center");
       rows.forEach(({ item, title, note, meta, h, counted }, i) => {
         const c = item.skipped ? 0 : item.checks || 0;
+        if (c === 2) box(P, y + 12, W - P * 2, h - 24, 16, "#ecfdf3");
         if (i) box(TX, y, W - TX - P, 2, 0, "#e8eef6");
         const cx = P + 24, cy = y + 60;
         ctx.beginPath(); ctx.arc(cx, cy, 23, 0, Math.PI * 2);
@@ -2637,13 +2644,13 @@ div:has(>.guide-pill),div:has(>.guide-help-btn){display:none!important}
         }
         let ty = y + 72;
         title.forEach(l => {
-          text(l, TX, ty, font(600, 34), item.skipped ? MUTED : INK);
+          text(l, TX, ty, font(600, 34), item.skipped ? MUTED : c === 2 ? "#166534" : INK);
           if (item.skipped) box(TX, ty - 12, ctx.measureText(l).width, 4, 0, MUTED);
           ty += 44;
         });
         if (counted) text(`${item.doneCount || 0}/${item.target}`, W - P, y + 72, font(700, 36), color(c) === IDLE ? MUTED : color(c), "right");
-        text(meta, TX, ty - 4, font(500, 25), MUTED); ty += 36;
-        note.forEach(l => { text(l, TX, ty - 2, font(400, 26), "#41587a"); ty += 36; });
+        text(meta, TX, ty - 4, font(500, 25), c === 2 ? "#15803d" : MUTED); ty += 36;
+        note.forEach(l => { text(l, TX, ty - 2, font(400, 26), c === 2 ? "#15803d" : "#41587a"); ty += 36; });
         if (counted) {
           const n = Math.min(item.target, 30), sw = Math.min(44, (W - TX - P - 6 * (n - 1)) / n);
           const filled = Math.round(Math.min(1, (item.doneCount || 0) / item.target) * n);
